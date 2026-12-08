@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sara Rosa · Portfólio</title>
+<meta name="claude:search" content="Portfólio de uma estrategista de marketing e marca montado como o trailer de um filme: abertura em tela preta, uma lente que revela cor por trás do que é igual a todo mundo, três atos com casos reais e conceituais animados pela rolagem, e créditos finais. Página escura, cinematográfica, com transições presas à rolagem, zoom e faixa horizontal de lâminas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: trailer de cinema: pouca palavra, ritmo, suspense, revelação.
+   IDEA: o portfólio é um filme em três atos; a assinatura é a lente: onde o olhar dela passa, o óbvio ganha cor.
+   PICTURE: as peças reais dela, em cena: a sacola que se transforma, a fachada em que se entra, as lâminas que passam.
+   COLOUR and TYPE: sala escura #0d0a18, luz azul Mak #1b62f0, faísca amarela #ffee39; Montserrat pesada + Instrument Serif itálico de legenda.
+   LAYOUT: cenas de tela cheia presas à rolagem, faixas de borda a borda, créditos centralizados no fim. */
+:root{color-scheme:dark;--bg:#0d0a18;--ink:#f6f4fb;--soft:#b8b2cc;--blue:#1b62f0;--yel:#ffee39;--pur:#7619bf;--teal:#21fbd9;--paper:#f3f1ec}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.02;text-wrap:balance}
+img{display:block;max-width:100%}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.cap{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--soft)}
+.scene{position:relative;min-height:100vh;overflow:hidden}
+.shot{width:100%;height:100%;object-fit:cover;border-radius:8px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+</head>
+<body>
+
+<style>
+.bars::before,.bars::after{content:"";position:fixed;left:0;right:0;height:5vh;background:#000;z-index:50;pointer-events:none;transition:height 1.2s ease}
+.bars::before{top:0}.bars::after{bottom:0}
+.bars.open::before,.bars.open::after{height:0}
+.skip{position:fixed;right:20px;top:calc(5vh + 14px);z-index:60;color:var(--soft);font-size:13px;font-weight:700;text-decoration:none;padding:10px 14px;border:1px solid #3a3456;border-radius:999px;background:rgba(13,10,24,.6)}
+.skip:focus-visible{outline:2px solid var(--yel)}
+.open-sc{display:grid;place-items:center;text-align:center;padding:0 6vw}
+.open-sc .line{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(28px,4.4vw,58px);padding:0 8vw}
+.title{display:flex;flex-direction:column;align-items:center;gap:22px}
+.title h1{font-size:clamp(64px,13vw,190px);font-weight:900;letter-spacing:-.045em;line-height:.85}
+.title h1 span{color:var(--blue)}
+.title .sub{font-size:clamp(15px,1.6vw,19px);color:var(--soft);font-weight:500}
+.title .sub b{color:var(--yel)}
+.hint{position:absolute;bottom:9vh;left:50%;transform:translateX(-50%);font-size:13px;color:var(--soft);font-weight:700;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hint i{width:2px;height:36px;background:linear-gradient(var(--yel),transparent);animation:drip 1.6s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+</style>
+<div class="bars" id="bars"></div>
+<a class="skip" href="#creditos">Pular para os créditos</a>
+<section class="scene open-sc" id="abertura" aria-label="Abertura">
+<p class="line serif" data-l>Toda marca tem uma história.</p>
+<p class="line serif" data-l>A maioria conta do mesmo jeito.</p>
+<p class="line serif" data-l>Esta aqui, não.</p>
+<div class="title" id="titleCard">
+<p class="cap">Um portfólio de</p>
+<h1>Sara <span>Rosa</span></h1>
+<p class="sub">Estratégia · Marca · Conteúdo · <b>Digital</b></p>
+</div>
+<div class="hint" id="hint">Role para assistir<i></i></div>
+</section>
+
+<style>
+.lens{height:100vh}
+.lens .layer{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;padding:11vh 4vw 24vh}
+.lens .layer div{overflow:hidden;border-radius:8px}
+.lens .layer img{width:100%;height:100%;object-fit:cover}
+.lens .grey img{filter:grayscale(1) contrast(.75) brightness(.55) blur(1.5px)}
+.lens .color{clip-path:circle(var(--r,110px) at var(--mx,50%) var(--my,55%));background:var(--bg)}
+.lens-copy{position:absolute;left:0;right:0;bottom:0;height:22vh;display:grid;place-items:center;text-align:center;z-index:3;padding:0 6vw;pointer-events:none;background:var(--bg)}
+.lens-copy p{font-size:clamp(22px,3vw,40px);line-height:1.15}
+.lens-copy b{color:var(--yel);font-weight:800;font-family:Montserrat,sans-serif;font-style:normal}
+.lens-top{position:absolute;top:7vh;left:0;right:0;text-align:center;z-index:3}
+.lens-top span{background:rgba(13,10,24,.75);padding:8px 14px;border-radius:999px}
+.ring{position:absolute;left:var(--mx,50%);top:var(--my,55%);width:calc(var(--r,110px)*2);height:calc(var(--r,110px)*2);transform:translate(-50%,-50%);border:2px solid var(--yel);border-radius:50%;z-index:2;pointer-events:none;box-shadow:0 0 40px rgba(255,238,57,.35)}
+@media(max-width:700px){.lens .layer{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:8px;padding:12vh 4vw 24vh}}
+</style>
+<section class="scene lens" id="lente" aria-label="A lente">
+<div class="layer grey" aria-hidden="true" id="greyL"></div>
+<div class="layer color" aria-hidden="true" id="colorL"></div>
+<div class="ring" id="ring" aria-hidden="true"></div>
+<p class="lens-top cap"><span>Passe o olhar. Onde eu olho, o óbvio ganha cor.</span></p>
+<div class="lens-copy"><p class="serif">Antes de criar, eu observo. <b>O óbvio todo mundo já entrega.</b></p></div>
+</section>
+
+<style>
+.act-card{height:100vh;display:grid;place-items:center;text-align:center;padding:0 6vw}
+.act-card .n{font-size:clamp(14px,1.4vw,17px);font-weight:800;color:var(--yel);letter-spacing:.3em}
+.act-card h2{font-size:clamp(52px,10vw,150px);font-weight:900;letter-spacing:-.04em;margin-top:14px}
+.act-card p.serif{font-size:clamp(20px,2.4vw,30px);color:var(--soft);margin-top:18px}
+</style>
+<section class="scene act-card" aria-label="Ato um"><div class="ac"><p class="n">ATO I</p><h2>A sacola</h2><p class="serif">Rosemery Calçados · identidade visual · cliente real</p></div></section>
+
+<style>
+.rose{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:5vw;padding:0 6vw}
+.steps{position:relative;min-height:260px}
+.step{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.step .k{font-size:14px;font-weight:800;color:var(--yel);letter-spacing:.12em}
+.step p{font-size:clamp(24px,2.8vw,40px);line-height:1.2;font-weight:700}
+.step p em{font-family:"Instrument Serif",serif;font-weight:400}
+.bag{position:relative;aspect-ratio:1/1;max-height:76vh;margin:0 auto;width:100%}
+.bag img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:12px}
+.bag .b1{background:#f2f2f2}.bag .b2{background:#f6f6f6}
+.bag .lbl{position:absolute;top:16px;left:16px;z-index:3;font-size:13px;font-weight:800;padding:7px 14px;border-radius:999px;background:#0d0a18}
+.feed{position:absolute;left:6%;right:6%;bottom:4%;opacity:0;z-index:4}
+.feed img{position:static;height:auto;border-radius:10px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+@media(max-width:800px){.rose{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:14vh 6vw 6vh;gap:20px}.steps{min-height:150px}.bag{max-height:52vh}}
+</style>
+<section class="scene rose" id="rose" aria-label="Caso Rosemery">
+<div class="steps">
+<div class="step"><span class="k">O PEDIDO</span><p>Uma marca simples. <em>Igual à de todo mundo.</em></p></div>
+<div class="step"><span class="k">O QUE EU VI</span><p>Pelo jeito dela, a marca pedia elegância. Não usei opinião: <em>mostrei como a cliente dela compra.</em></p></div>
+<div class="step"><span class="k">O QUE ENTREGUEI</span><p>Da sacola de açougue <em>para uma marca com personalidade,</em> da embalagem ao Instagram.</p></div>
+</div>
+<div class="bag">
+<span class="lbl" id="bagLbl">Antes</span>
+<img class="b1" src="img/rose-antes.jpg" alt="Antes: sacola plástica verde, padrão de açougue">
+<img class="b2" src="img/rose-depois.jpg" alt="Depois: sacola branca com a marca Rosemery Calçados">
+<div class="feed"><img src="img/rose-feed.jpg" alt="Lançamento da marca nova no Instagram"></div>
+</div>
+</section>
+
+<style>
+.quote{height:100vh;display:grid;place-items:center;padding:0 8vw;background:var(--blue);text-align:center}
+.quote p{font-size:clamp(30px,4.6vw,66px);line-height:1.12;font-family:"Instrument Serif",serif}
+.quote p span{display:inline-block}
+.quote cite{display:block;margin-top:28px;font-style:normal;font-weight:800;font-size:16px;letter-spacing:.06em}
+.quote cite small{display:block;font-weight:500;opacity:.8;letter-spacing:0;margin-top:4px}
+</style>
+<section class="scene quote" aria-label="Depoimento"><div><p id="qtext">“Mais do que criar uma logomarca, a Makairos deu personalidade e identidade à minha marca.”</p><cite>ROSEMERY<small>Rosemery Calçados, pelo WhatsApp</small></cite></div></section>
+
+<section class="scene act-card" aria-label="Ato dois"><div class="ac"><p class="n">ATO II</p><h2>O quintal</h2><p class="serif">Quintal Pet · empresa conceito · marca do zero</p></div></section>
+
+<style>
+.door{height:100vh;display:grid;place-items:center}
+.door .facade{width:min(40vw,420px);aspect-ratio:1199/1312;position:relative;z-index:2}
+.door .facade img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.door .inside{position:absolute;inset:0;opacity:0;z-index:1}
+.door .inside img{width:100%;height:100%;object-fit:cover}
+.door .inside::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(13,10,24,.85) 0,rgba(13,10,24,0) 28%,rgba(13,10,24,0) 58%,rgba(13,10,24,.92) 100%)}
+.door .q{position:absolute;z-index:3;left:6vw;right:6vw;bottom:9vh;text-align:center}
+.door .q p{display:inline-block;font-size:clamp(26px,3.6vw,50px);line-height:1.12;background:rgba(13,10,24,.82);padding:.3em .7em;border-radius:14px}
+.door .q b{font-family:Montserrat,sans-serif;font-style:normal;font-weight:900;color:var(--yel)}
+.door .ask{position:absolute;z-index:3;top:9vh;left:6vw;right:6vw;text-align:center}
+.door .ask p{display:inline-block;font-size:clamp(20px,2.4vw,32px);font-weight:700;background:rgba(13,10,24,.82);padding:.35em .8em;border-radius:14px}
+@media(max-width:700px){.door .facade{width:62vw}}
+</style>
+<section class="scene door" id="door" aria-label="Caso Quintal Pet">
+<div class="ask"><p>A pergunta: <span class="serif">por que o cliente de um pet shop de bairro volta?</span></p></div>
+<div class="facade"><img src="img/qp-fachada.jpg" alt="Fachada do Quintal Pet"></div>
+<div class="inside"><img src="img/qp-interior.jpg" alt="Interior do Quintal Pet, com o cachorro na recepção"></div>
+<div class="q"><p class="serif">Não é mais um pet shop. <b>É o quintal do bairro.</b></p></div>
+</section>
+
+<style>
+.track-sc{height:100vh;display:flex;flex-direction:column;justify-content:center;gap:28px;overflow:hidden}
+.track-hd{padding:0 6vw;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:end}
+.track-hd h3{font-size:clamp(28px,3.4vw,46px);font-weight:900}
+.track{display:flex;gap:22px;padding:0 6vw;width:max-content}
+.track img{width:clamp(260px,34vh,380px);aspect-ratio:1/1;object-fit:cover;border-radius:8px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.track .mood{width:clamp(320px,46vh,520px);aspect-ratio:4/3}
+@media(max-width:700px){.track-sc{height:auto;min-height:0;padding:12vh 0}.track{overflow-x:auto;width:auto;scroll-snap-type:x mandatory}.track img{scroll-snap-align:start;width:78vw;flex:none}}
+</style>
+<section class="scene track-sc" id="trackSc" aria-label="O carrossel da revelação">
+<div class="track-hd"><h3>O carrossel da revelação</h3><p class="cap">8 lâminas, do palpite à marca pronta</p></div>
+<div class="track" id="track"></div>
+</section>
+
+<section class="scene act-card" aria-label="Ato três"><div class="ac"><p class="n">ATO III</p><h2>A percepção</h2><p class="serif">Sob Medida Móveis Planejados · estratégia e posicionamento · cliente real</p></div></section>
+
+<style>
+.perc{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;padding:6vh 6vw}
+.cover{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:5vw;padding:0 6vw;background:#14101f}
+.cover .arch{margin:0;height:min(74vh,640px);aspect-ratio:388/880;border-radius:999px 999px 14px 14px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.6);flex:none}
+.cover .arch img{width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.cover .ttl{font-family:"Instrument Serif",serif;font-size:clamp(48px,7vw,110px);line-height:.95;color:#efe6da}
+.cover .ttl small{display:block;font-family:Montserrat,sans-serif;font-size:clamp(13px,1.2vw,16px);font-weight:700;letter-spacing:.2em;color:#c9a27a;margin-top:18px;text-transform:uppercase}
+.cover::after{content:"";position:absolute;inset:0;background:rgba(13,10,24,var(--dim,0));pointer-events:none}
+@media(max-width:700px){.cover{flex-direction:column;gap:22px;padding:12vh 6vw 6vh}.cover .arch{height:52vh}.cover .ttl{text-align:center}}
+.words{position:absolute;inset:0;display:grid;place-items:center;z-index:3;pointer-events:none}
+.words span{text-shadow:0 8px 40px rgba(0,0,0,.6)}
+.words span{grid-area:1/1;font-size:clamp(48px,9vw,140px);font-weight:900;letter-spacing:-.03em;opacity:0}
+.slides{position:relative;width:min(88vw,1100px,calc(80vh * 16 / 9));aspect-ratio:16/9}
+.slides figure{position:absolute;margin:0;width:48%;aspect-ratio:4/3}
+.slides figure:nth-child(1){left:0;top:0}.slides figure:nth-child(2){right:0;top:0}
+.slides figure:nth-child(3){left:0;bottom:0}.slides figure:nth-child(4){right:0;bottom:0}
+.perc .foot{position:relative;text-align:center;z-index:4;max-width:900px}
+.perc .foot p{font-size:clamp(18px,2vw,26px)}
+@media(max-width:700px){.perc{height:auto;min-height:100vh;padding:calc(100vh + 6vh) 6vw 8vh;justify-content:flex-start}.perc .cover,.perc .words{bottom:auto;height:100vh}.slides{width:88vw;aspect-ratio:auto;display:grid;gap:12px}.slides figure{position:static;width:100%}}
+</style>
+<section class="scene perc" id="perc" aria-label="Caso Sob Medida">
+<div class="cover"><figure class="arch"><img src="img/sob-sala.jpg" alt="Sala com painel ripado e iluminação embutida, projeto da Sob Medida"></figure><p class="ttl">Sob Medida<small>Móveis Planejados · 15 anos</small></p></div>
+<div class="words" aria-hidden="true"><span>Rigorosa</span><span>Sofisticada</span><span>Confiável</span><span>Desejável</span><span style="color:var(--yel)">Memorável</span></div>
+<div class="slides">
+<figure><img class="shot" src="img/sob-1.jpg" alt="Capa da apresentação estratégica da Sob Medida Móveis Planejados"></figure>
+<figure><img class="shot" src="img/sob-5.jpg" alt="Slide: projeto x execução, com fotos das obras"></figure>
+<figure><img class="shot" src="img/sob-6.jpg" alt="Slide: Instagram atual x Instagram possível"></figure>
+<figure><img class="shot" src="img/sob-10.jpg" alt="Slide: prioridades e próximo passo"></figure>
+</div>
+<div class="foot"><p class="serif">A qualidade já existia. Faltava a marca dizer isso antes do orçamento.</p></div>
+</section>
+
+<style>
+.bts{padding:16vh 0 14vh}
+.bts-hd{padding:0 6vw;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:end}
+.bts-hd h2{font-size:clamp(40px,6vw,84px);font-weight:900;letter-spacing:-.03em}
+.bts-hd h2 span{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic}
+.reel{margin-top:6vh;display:flex;gap:28px;width:max-content;animation:roll 60s linear infinite;padding:26px 14px;background:repeating-linear-gradient(90deg,#000 0 18px,transparent 18px 34px) top/100% 12px no-repeat,repeating-linear-gradient(90deg,#000 0 18px,transparent 18px 34px) bottom/100% 12px no-repeat,#17132a}
+.reel:hover{animation-play-state:paused}
+.reel figure{margin:0;width:clamp(260px,28vw,380px);flex:none}
+.reel .f{height:clamp(200px,20vw,260px);background:var(--paper);border-radius:6px;display:grid;place-items:center;padding:18px}
+.reel .f img{max-height:clamp(164px,17vw,224px);width:auto;object-fit:contain;filter:drop-shadow(0 12px 22px rgba(0,0,0,.25))}
+.reel figcaption{padding:12px 4px 0}
+.reel figcaption b{display:block;font-size:17px}
+.reel figcaption span{font-size:14px;color:var(--soft)}
+@keyframes roll{to{transform:translateX(-50%)}}
+.deliver{padding:12vh 6vw 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.deliver div{border-top:2px solid #3a3456;padding-top:18px}
+.deliver b{display:block;font-size:19px;margin-bottom:6px}
+.deliver p{color:var(--soft);font-size:15px}
+@media(max-width:900px){.deliver{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.deliver{grid-template-columns:1fr}}
+</style>
+<section class="bts" id="bastidores" aria-label="Bastidores">
+<div class="bts-hd"><h2>Bastidores <span>e outros trabalhos</span></h2><p class="cap">Passe o mouse para pausar o rolo</p></div>
+<div style="overflow:hidden"><div class="reel" id="reel"></div></div>
+<div class="deliver">
+<div><b>Estratégia e posicionamento</b><p>Diagnóstico do negócio, leitura do público e um caminho claro do que comunicar.</p></div>
+<div><b>Direção de marca</b><p>Conceito, cores e direção visual que fogem do caminho de sempre.</p></div>
+<div><b>Conteúdo e campanhas</b><p>Carrosséis, roteiros e calendário com intenção, não só com frequência.</p></div>
+<div><b>Peças e sistemas que vendem</b><p>Propostas, apresentações, portais e ferramentas feitas para converter.</p></div>
+</div>
+</section>
+
+<style>
+.star{min-height:100vh;position:relative;overflow:hidden;background:linear-gradient(#010208,#0c1326);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:10vh 0 6vh}
+.star .dir{text-align:center;z-index:2;padding:0 6vw}
+.star .dir b{display:block;font-size:clamp(26px,3vw,40px);font-weight:900;margin-top:6px;color:var(--ink)}
+.star .stage{position:relative;width:min(92vw,1100px,calc(70vh * 1.25))}
+.star .stage img{display:block;width:100%}
+.star .stage .ph{width:44%;margin:1% auto 0;position:relative;z-index:1;-webkit-mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(#000 72%,transparent 90%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(#000 72%,transparent 90%);mask-composite:intersect}
+.star .stage .lb{position:relative;z-index:2;margin-top:-17%}
+@media(max-width:700px){.star{min-height:0;padding:14vh 0 10vh}.star .stage{width:94vw}.star .stage .ph{width:62%}}
+</style>
+<section class="star" id="eu" aria-label="Quem dirige">
+<p class="dir cap">DIREÇÃO, ROTEIRO E ESTRATÉGIA<b>Sara Rosa</b></p>
+<div class="stage"><img class="lt" src="img/logo-topo.png" alt=""><img class="ph" src="img/sara.webp" alt="Sara Rosa"><img class="lb" src="img/logo-base.png" alt="makairos: Transformar, Solidificar e Crescer"></div>
+</section>
+
+<style>
+.bio{padding:16vh 6vw;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6vw;align-items:center;max-width:1300px;margin:0 auto}
+.bio h2{font-size:clamp(40px,5.5vw,80px);font-weight:900;letter-spacing:-.03em}
+.bio h2 span{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;color:var(--yel)}
+.bio p{font-size:clamp(18px,1.6vw,21px);line-height:1.65;color:#dcd8ea}
+.bio p+p{margin-top:18px}
+.bio .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.bio .facts span{border:1.5px solid #3a3456;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700}
+@media(max-width:820px){.bio{grid-template-columns:1fr}}
+</style>
+<section class="bio" id="sobre" aria-label="Sobre a Sara">
+<h2>Prazer, <span>Sara.</span></h2>
+<div>
+<p>Sou profissional de marketing, professora por formação e fundadora da Makairos, no Rio de Janeiro. Como professora, trato cada cliente como uma sala de aprendizagem: primeiro observo, depois proponho, e explico sem complicar até o caos virar processo.</p>
+<p>Eu não gosto do óbvio. Gosto de marcas que não se parecem com a do vizinho e de estratégias que cabem na vida real de quem empreende.</p>
+<div class="facts"><span>Profissional de marketing</span><span>Professora</span><span>Fundadora da Makairos</span><span>Treinamentos para mulheres empreendedoras</span></div>
+</div>
+</section>
+
+<style>
+.credits{padding:18vh 6vw 10vh;text-align:center;background:linear-gradient(var(--bg),#000)}
+.credits .nome{width:min(240px,56vw);aspect-ratio:4/5;margin:0 auto 7vh;border-radius:999px 999px 18px 18px;background:var(--blue);display:grid;place-items:center;padding:24px;font-weight:700;font-size:14px;overflow:hidden}
+.roll{display:grid;gap:42px;max-width:720px;margin:0 auto}
+.roll .r span{display:block;font-size:13px;letter-spacing:.22em;color:var(--soft);font-weight:700;margin-bottom:8px}
+.roll .r b{font-size:clamp(22px,2.6vw,32px);font-weight:800}
+.roll .r em{display:block;font-family:"Instrument Serif",serif;font-size:clamp(20px,2.2vw,28px);color:var(--soft);margin-top:4px}
+.fin{margin-top:16vh}
+.fin h2{font-size:clamp(44px,8vw,120px);font-weight:900;letter-spacing:-.04em}
+.fin h2 span{color:var(--yel)}
+.fin p.serif{font-size:clamp(18px,2vw,24px);color:var(--soft);margin-top:14px}
+.fin a{display:inline-block;margin-top:40px;background:var(--yel);color:#0d0a18;font-weight:800;font-size:17px;text-decoration:none;padding:18px 32px;border-radius:999px}
+.fin a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+</style>
+<section class="credits" id="creditos" aria-label="Créditos">
+<div class="roll">
+<div class="r"><span>QUEM É</span><b>Estrategista de marketing e marca</b><em>Transforma caos em processo</em></div>
+<div class="r"><span>FORMAÇÃO</span><b>Marketing</b><em>Profissional de marketing formada</em></div>
+<div class="r"><span>PROFESSORA POR FORMAÇÃO</span><b>Cada cliente, uma sala de aprendizagem</b><em>Observo antes de propor e explico cada passo</em></div>
+<div class="r"><span>EDUCAÇÃO EMPREENDEDORA</span><b>Treinamentos para mulheres empreendedoras</b><em>Marketing e organização do negócio, do jeito que cabe na rotina</em></div>
+<div class="r"><span>ESTÚDIO</span><b>Makairos</b><em>Consultoria de marketing estratégico, Rio de Janeiro</em></div>
+<div class="r"><span>FERRAMENTAS EM CENA</span><b>Canva · Gamma · Notion · Lovable · HTML · Claude · ChatGPT · Kling AI</b></div>
+</div>
+<div class="fin" id="contato"><p class="cap">PRÓXIMA SESSÃO</p><h2>O seu <span>projeto.</span></h2><p class="serif">Seu projeto não precisa ser igual a todos.</p><a href="https://wa.me/message/FO27BQVMT72LN1">Me chama</a></div>
+</section>
+
+<script>
+{
+const works=[
+ ['cultivando-capa.jpg','Cultivando a Beleza','Direção de marca'],
+ ['leo-capa.jpg','LÉO Mineiro Grill','Apresentação de prospecção'],
+ ['basico-capa.jpg','“O básico bem feito”','Campanha só de tipografia'],
+ ['portal-cultivo.jpg','Portal do cliente','Sistema da Makairos · Cultivando a Beleza'],
+ ['brandao.jpg','Refrigeração Brandão','Site institucional'],
+ ['paris-capa.jpg','Curadoria Paris + Malta','Proposta de venda · fechada']
+];
+const fig=(w,h)=>`<figure${h?' aria-hidden="true"':''}><div class="f"><img src="img/${w[0]}" alt="${h?'':w[1]}"></div><figcaption><b>${w[1]}</b><span>${w[2]}</span></figcaption></figure>`;
+document.getElementById('reel').innerHTML=works.map(w=>fig(w)).join('')+works.map(w=>fig(w,1)).join('');
+
+const lensImgs=['rose-depois.jpg','qp-fachada.jpg','sob-1.jpg','cultivando-capa.jpg','brandao.jpg','leo-capa.jpg','qp-lamina-5.jpg','paris-capa.jpg'];
+const cells=lensImgs.map(i=>`<div><img src="img/${i}" alt=""></div>`).join('');
+document.getElementById('greyL').innerHTML=cells;document.getElementById('colorL').innerHTML=cells;
+
+const track=document.getElementById('track');
+track.innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<img src="img/qp-lamina-${n}.jpg" alt="Lâmina ${n} de 8 do carrossel do Quintal Pet">`).join('')+'<img class="mood" src="img/qp-mood.jpg" alt="Moodboard: vaso de barro, sisal, madeira clara, lenço verde">';
+
+const lens=document.getElementById('lente'),ring=document.getElementById('ring');
+const setPt=(x,y)=>{lens.style.setProperty('--mx',x+'px');lens.style.setProperty('--my',y+'px')};
+lens.addEventListener('pointermove',e=>{const r=lens.getBoundingClientRect();setPt(e.clientX-r.left,e.clientY-r.top)});
+
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bars=document.getElementById('bars');
+
+function start(){
+ const G=window.gsap,ST=window.ScrollTrigger;
+ if(!G||!ST||still){bars.classList.add('open');document.querySelectorAll('[data-l]').forEach(l=>l.style.display='none');lens.style.setProperty('--r','150vmax');ring.style.display='none';document.querySelector('.feed').style.opacity=1;return}
+ G.registerPlugin(ST);
+ const lines=G.utils.toArray('[data-l]');
+ G.set(lines,{opacity:0,y:20});G.set('#titleCard',{opacity:0,scale:.92});G.set('#hint',{opacity:0});
+ const tl=G.timeline({delay:.2});
+ const skip=()=>{if(tl.progress()<1){tl.progress(1)}['wheel','touchstart','keydown','pointerdown'].forEach(ev=>removeEventListener(ev,skip))};
+ ['wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,skip,{passive:true}));
+ lines.forEach(l=>tl.to(l,{opacity:1,y:0,duration:.6,ease:'power2.out'}).to(l,{opacity:0,y:-14,duration:.4,delay:.6}));
+ tl.add(()=>bars.classList.add('open')).to('#titleCard',{opacity:1,scale:1,duration:1.2,ease:'expo.out'},'<').to('#hint',{opacity:1,duration:.8});
+ G.to('#abertura .title,#hint',{scale:.85,opacity:0,ease:'none',scrollTrigger:{trigger:'#abertura',start:'top top',end:'bottom top',scrub:true}});
+
+ const b=lens.getBoundingClientRect();setPt(b.width*.3,b.height*.45);
+ if(!matchMedia('(hover:hover)').matches){const o={t:0};G.to(o,{t:1,duration:6,repeat:-1,yoyo:true,ease:'sine.inOut',onUpdate:()=>{const c=lens.getBoundingClientRect();setPt(c.width*(.2+.6*o.t),c.height*(.35+.25*Math.sin(o.t*3.14)))}})}
+ ST.create({trigger:lens,start:'top top',end:'+=80%',pin:true,scrub:true,onUpdate:s=>{const p=s.progress;lens.style.setProperty('--r',(110+p*1900)+'px');ring.style.opacity=Math.max(0,1-p*1.4)}});
+
+ G.utils.toArray('.act-card .ac').forEach(a=>G.from(a.children,{opacity:0,y:60,stagger:.15,ease:'power3.out',scrollTrigger:{trigger:a,start:'top 90%',end:'top 55%',scrub:.6}}));
+
+ const steps=G.utils.toArray('.step');G.set(steps,{opacity:0,y:30});G.set(steps[0],{opacity:1,y:0});
+ const b2=document.querySelector('.bag .b2'),lbl=document.getElementById('bagLbl');G.set(b2,{opacity:0,scale:.85,rotate:-6});
+ const rt=G.timeline({scrollTrigger:{trigger:'#rose',start:'top top',end:'+=170%',pin:true,scrub:.6,onUpdate:s=>{const d=s.progress>.42;lbl.textContent=d?'Depois':'Antes';lbl.style.background=d?'#1b62f0':'#0d0a18'}}});
+ rt.to(steps[0],{opacity:0,y:-30,duration:.5},1).to(steps[1],{opacity:1,y:0,duration:.5},1.2)
+   .to('.bag .b1',{scale:.8,rotate:8,opacity:0,duration:1},2).to(b2,{opacity:1,scale:1,rotate:0,duration:1},2.2)
+   .to(steps[1],{opacity:0,y:-30,duration:.5},3).to(steps[2],{opacity:1,y:0,duration:.5},3.2)
+   .to('.feed',{opacity:1,y:-20,duration:1},3.6).to({},{duration:.6});
+
+ const q=document.getElementById('qtext');q.innerHTML=q.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+ G.from('#qtext span',{opacity:.12,stagger:.08,ease:'none',scrollTrigger:{trigger:'.quote',start:'top 70%',end:'center 45%',scrub:true}});
+
+ G.set('#door .q,#door .ask',{opacity:0});
+ G.timeline({scrollTrigger:{trigger:'#door',start:'top top',end:'+=140%',pin:true,scrub:.6}})
+  .to('#door .ask',{opacity:1,duration:.5})
+  .to('#door .facade',{scale:4.2,duration:2,ease:'power2.in'},'+=.3')
+  .to('#door .inside',{opacity:1,duration:.6},'-=.7').to('#door .facade',{opacity:0,duration:.4},'-=.5')
+  .to('#door .ask',{opacity:0,duration:.3},'<').to('#door .q',{opacity:1,duration:.6}).to({},{duration:.6});
+
+ const mm=G.matchMedia();
+ mm.add('(min-width:701px)',()=>{G.to(track,{x:()=>-(track.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#trackSc',start:'top top',end:()=>'+='+(track.scrollWidth-innerWidth),pin:true,scrub:.6,invalidateOnRefresh:true}})});
+
+ const words=G.utils.toArray('.words span'),figs=G.utils.toArray('.slides figure');
+ mm.add('(min-width:701px)',()=>{G.set(figs,{opacity:0,scale:.6,rotate:i=>[-8,6,5,-7][i],x:i=>[-120,120,-120,120][i],y:i=>[-80,-80,80,80][i]})});
+ mm.add('(max-width:700px)',()=>{G.set(figs,{opacity:0,y:40})});
+ G.set('.perc .foot',{opacity:0});G.set('.cover',{scale:1.12});
+ const isM=innerWidth<=700;
+ const pt=G.timeline({scrollTrigger:{trigger:'#perc',start:'top top',end:isM?'+=90%':'+=170%',pin:!isM,scrub:.6}});
+ pt.to('.cover',{scale:1,duration:.8}).to('.cover',{'--dim':.82,duration:.4},.45).to('.cover .ttl',{opacity:0,duration:.3},.45);
+ words.forEach((w,i)=>{pt.fromTo(w,{opacity:0,scale:1.25,filter:'blur(8px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:.4},.6+i*.55);pt.to(w,{opacity:0,duration:.3},.6+i*.55+.4+(i===words.length-1?.4:0))});
+ if(isM){pt.to('.cover',{opacity:.25,duration:.5});figs.concat(G.utils.toArray('.perc .foot')).forEach(f=>G.to(f,{opacity:1,y:0,scrollTrigger:{trigger:f,start:'top 90%',end:'top 65%',scrub:.6}}))}
+ else pt.to('.cover',{opacity:0,scale:.6,duration:.8}).to(figs,{opacity:1,scale:1,rotate:0,x:0,y:0,stagger:.12,duration:1,ease:'power3.out'},'-=.4').to('.perc .foot',{opacity:1,duration:.4}).to({},{duration:.3});
+
+ G.from('#eu .ph',{y:'30%',opacity:0,ease:'power2.out',scrollTrigger:{trigger:'#eu',start:'top 85%',end:'top 15%',scrub:.6}});G.from('#eu .dir',{opacity:0,y:-30,scrollTrigger:{trigger:'#eu',start:'top 60%',end:'top 25%',scrub:.6}});
+ G.utils.toArray('.roll .r,.fin > *,.deliver div,.bio > *').forEach(el=>G.from(el,{opacity:0,y:50,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 95%',end:'top 70%',scrub:1}}));
+ ST.refresh();
+}
+if(document.readyState==='complete')start();else addEventListener('load',start);
+}
+</script>
+</body>
+</html>
