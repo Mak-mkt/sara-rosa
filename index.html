@@ -187,7 +187,7 @@ img{display:block;max-width:100%}
 .slides figure:nth-child(3){left:0;bottom:0}.slides figure:nth-child(4){right:0;bottom:0}
 .perc .foot{position:relative;text-align:center;z-index:4;max-width:900px}
 .perc .foot p{font-size:clamp(18px,2vw,26px)}
-@media(max-width:700px){.perc{height:auto;min-height:100vh;padding:calc(100vh + 6vh) 6vw 8vh;justify-content:flex-start}.perc .cover,.perc .words{bottom:auto;height:100vh}.slides{width:88vw;aspect-ratio:auto;display:grid;gap:12px}.slides figure{position:static;width:100%}}
+@media(max-width:700px){.perc{height:auto;min-height:100vh;padding:0 6vw 8vh;justify-content:flex-start}.mstage{position:relative;height:100vh;width:100vw;flex:none}.perc .cover,.perc .words{bottom:auto;height:100vh}.slides{width:88vw;aspect-ratio:auto;display:grid;gap:12px}.slides figure{position:static;width:100%}}
 </style>
 <section class="scene perc" id="perc" aria-label="Caso Sob Medida">
 <div class="cover"><figure class="arch"><img src="img/sob-sala.jpg" alt="Sala com painel ripado e iluminação embutida, projeto da Sob Medida"></figure><p class="ttl">Sob Medida<small>Móveis Planejados · 15 anos</small></p></div>
@@ -366,10 +366,11 @@ function start(){
  mm.add('(max-width:700px)',()=>{G.set(figs,{opacity:0,y:40})});
  G.set('.perc .foot',{opacity:0});G.set('.cover',{scale:1.12});
  const isM=innerWidth<=700;
- const pt=G.timeline({scrollTrigger:{trigger:'#perc',start:'top top',end:isM?'+=90%':'+=170%',pin:!isM,scrub:.6}});
+ if(isM){const st=document.createElement('div');st.className='mstage';const pc=document.getElementById('perc');pc.prepend(st);st.append(pc.querySelector('.cover'),pc.querySelector('.words'))}
+ const pt=G.timeline({scrollTrigger:{trigger:isM?'.mstage':'#perc',start:'top top',end:isM?'+=160%':'+=170%',pin:true,pinSpacing:true,scrub:.6}});
  pt.to('.cover',{scale:1,duration:.8}).to('.cover',{'--dim':.82,duration:.4},.45).to('.cover .ttl',{opacity:0,duration:.3},.45);
  words.forEach((w,i)=>{pt.fromTo(w,{opacity:0,scale:1.25,filter:'blur(8px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:.4},.6+i*.55);pt.to(w,{opacity:0,duration:.3},.6+i*.55+.4+(i===words.length-1?.4:0))});
- if(isM){pt.to('.cover',{opacity:.25,duration:.5});figs.concat(G.utils.toArray('.perc .foot')).forEach(f=>G.to(f,{opacity:1,y:0,scrollTrigger:{trigger:f,start:'top 90%',end:'top 65%',scrub:.6}}))}
+ if(isM){figs.concat(G.utils.toArray('.perc .foot')).forEach(f=>G.to(f,{opacity:1,y:0,scrollTrigger:{trigger:f,start:'top 90%',end:'top 65%',scrub:.6}}))}
  else pt.to('.cover',{opacity:0,scale:.6,duration:.8}).to(figs,{opacity:1,scale:1,rotate:0,x:0,y:0,stagger:.12,duration:1,ease:'power3.out'},'-=.4').to('.perc .foot',{opacity:1,duration:.4}).to({},{duration:.3});
 
  G.from('#eu .ph',{y:'30%',opacity:0,ease:'power2.out',scrollTrigger:{trigger:'#eu',start:'top 85%',end:'top 15%',scrub:.6}});G.from('#eu .dir',{opacity:0,y:-30,scrollTrigger:{trigger:'#eu',start:'top 60%',end:'top 25%',scrub:.6}});
