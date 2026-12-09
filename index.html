@@ -42,8 +42,10 @@ img{display:block;max-width:100%}
 .title h1 span{color:var(--blue)}
 .title .sub{font-size:clamp(15px,1.6vw,19px);color:var(--soft);font-weight:500}
 .title .sub b{color:var(--yel)}
-.hint{position:absolute;bottom:9vh;left:50%;transform:translateX(-50%);font-size:13px;color:var(--soft);font-weight:700;display:flex;flex-direction:column;align-items:center;gap:8px}
-.hint i{width:2px;height:36px;background:linear-gradient(var(--yel),transparent);animation:drip 1.6s ease-in-out infinite}
+.hint{position:absolute;bottom:7vh;left:50%;transform:translateX(-50%);font-size:clamp(15px,1.4vw,18px);color:var(--yel);font-weight:800;letter-spacing:.08em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px;white-space:nowrap}
+.hint i{width:46px;height:46px;border:2px solid var(--yel);border-radius:50%;position:relative;animation:bob 1.4s ease-in-out infinite;box-shadow:0 0 24px rgba(255,238,57,.35)}
+.hint i::after{content:"";position:absolute;left:50%;top:42%;width:12px;height:12px;border-right:3px solid var(--yel);border-bottom:3px solid var(--yel);transform:translate(-50%,-50%) rotate(45deg)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 </style>
 <div class="bars" id="bars"></div>
@@ -57,7 +59,7 @@ img{display:block;max-width:100%}
 <h1>Sara <span>Rosa</span></h1>
 <p class="sub">Estratégia · Marca · Conteúdo · <b>Digital</b></p>
 </div>
-<div class="hint" id="hint">Role para assistir<i></i></div>
+<div class="hint" id="hint">Role para baixo para assistir<i></i></div>
 </section>
 
 <style>
@@ -74,7 +76,7 @@ img{display:block;max-width:100%}
 .lens-top{position:absolute;top:7vh;left:0;right:0;text-align:center;z-index:3}
 .lens-top span{background:rgba(13,10,24,.75);padding:8px 14px;border-radius:999px}
 .ring{position:absolute;left:var(--mx,50%);top:var(--my,55%);width:calc(var(--r,110px)*2);height:calc(var(--r,110px)*2);transform:translate(-50%,-50%);border:2px solid var(--yel);border-radius:50%;z-index:2;pointer-events:none;box-shadow:0 0 40px rgba(255,238,57,.35)}
-@media(max-width:700px){.lens .layer{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:8px;padding:12vh 4vw 24vh}}
+@media(max-width:700px){.lens .layer{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:8px;padding:16vh 4vw 24vh}.lens-top{top:10.5vh;padding:0 4vw}}
 </style>
 <section class="scene lens" id="lente" aria-label="A lente">
 <div class="layer grey" aria-hidden="true" id="greyL"></div>
@@ -317,6 +319,7 @@ track.innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<img src="img/qp-lamina-${n}.jpg" alt=
 const lens=document.getElementById('lente'),ring=document.getElementById('ring');
 const setPt=(x,y)=>{lens.style.setProperty('--mx',x+'px');lens.style.setProperty('--my',y+'px')};
 lens.addEventListener('pointermove',e=>{const r=lens.getBoundingClientRect();setPt(e.clientX-r.left,e.clientY-r.top)});
+const tf=e=>{const t=e.touches&&e.touches[0];if(!t)return;const r=lens.getBoundingClientRect();setPt(t.clientX-r.left,t.clientY-r.top)};lens.addEventListener('touchstart',tf,{passive:true});lens.addEventListener('touchmove',tf,{passive:true});
 
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const bars=document.getElementById('bars');
@@ -336,7 +339,7 @@ function start(){
 
  const b=lens.getBoundingClientRect();setPt(b.width*.3,b.height*.45);
  if(!matchMedia('(hover:hover)').matches){const o={t:0};G.to(o,{t:1,duration:6,repeat:-1,yoyo:true,ease:'sine.inOut',onUpdate:()=>{const c=lens.getBoundingClientRect();setPt(c.width*(.2+.6*o.t),c.height*(.35+.25*Math.sin(o.t*3.14)))}})}
- ST.create({trigger:lens,start:'top top',end:'+=80%',pin:true,scrub:true,onUpdate:s=>{const p=s.progress;lens.style.setProperty('--r',(110+p*1900)+'px');ring.style.opacity=Math.max(0,1-p*1.4)}});
+ ST.create({trigger:lens,start:'top top',end:'+=150%',pin:true,scrub:true,onUpdate:s=>{const q=Math.max(0,(s.progress-.55)/.45);lens.style.setProperty('--r',(110+q*1900)+'px');ring.style.opacity=Math.max(0,1-q*1.4)}});
 
  G.utils.toArray('.act-card .ac').forEach(a=>G.from(a.children,{opacity:0,y:60,stagger:.15,ease:'power3.out',scrollTrigger:{trigger:a,start:'top 90%',end:'top 55%',scrub:.6}}));
 
