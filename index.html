@@ -65,6 +65,7 @@ img{display:block;max-width:100%}
 .lens .layer{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;padding:11vh 4vw 24vh}
 .lens .layer div{overflow:hidden;border-radius:8px}
 .lens .layer img{width:100%;height:100%;object-fit:cover}
+.lens .layer .fit{background:#efe9dc}.lens .layer .fit img{object-fit:contain}.lens .grey .fit{background:#7d7b77;filter:blur(1.5px)}
 .lens .grey img{filter:grayscale(1) contrast(.75) brightness(.55) blur(1.5px)}
 .lens .color{clip-path:circle(var(--r,110px) at var(--mx,50%) var(--my,55%));background:var(--bg)}
 .lens-copy{position:absolute;left:0;right:0;bottom:0;height:22vh;display:grid;place-items:center;text-align:center;z-index:3;padding:0 6vw;pointer-events:none;background:var(--bg)}
@@ -305,8 +306,9 @@ const works=[
 const fig=(w,h)=>`<figure${h?' aria-hidden="true"':''}><div class="f"><img src="img/${w[0]}" alt="${h?'':w[1]}"></div><figcaption><b>${w[1]}</b><span>${w[2]}</span></figcaption></figure>`;
 document.getElementById('reel').innerHTML=works.map(w=>fig(w)).join('')+works.map(w=>fig(w,1)).join('');
 
-const lensImgs=['rose-depois.jpg','qp-fachada.jpg','sob-1.jpg','cultivando-capa.jpg','brandao.jpg','leo-capa.jpg','qp-lamina-5.jpg','paris-capa.jpg'];
-const cells=lensImgs.map(i=>`<div><img src="img/${i}" alt=""></div>`).join('');
+const lensImgs=['rose-depois.jpg','qp-fachada.jpg','sob-1.jpg','cultivando-capa.jpg','brandao.jpg','leo-capa.jpg','basico-capa.jpg','paris-capa.jpg'];
+const lft=['sob-1.jpg','brandao.jpg','leo-capa.jpg','basico-capa.jpg'];
+const cells=lensImgs.map(i=>`<div${i.startsWith('cultivando')?' class="fit"':''}><img src="img/${i}" alt=""${lft.includes(i)?' style="object-position:left center"':''}></div>`).join('');
 document.getElementById('greyL').innerHTML=cells;document.getElementById('colorL').innerHTML=cells;
 
 const track=document.getElementById('track');
